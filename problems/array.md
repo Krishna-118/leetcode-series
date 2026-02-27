@@ -22,19 +22,25 @@ Output: "apbqcr"
 
 ## Solution
 
-```python
-def mergeAlternately(word1: str, word2: str) -> str:
-    result = []
-    i, j = 0, 0
-    while i < len(word1) and j < len(word2):
-        result.append(word1[i])
-        result.append(word2[j])
-        i += 1
-        j += 1
-    result.append(word1[i:])
-    result.append(word2[j:])
-    return "".join(result)
-```
+```java
+class Solution {
+    public String mergeAlternately(String word1, String word2) {
+        int i =0;
+        int j=0;
+        StringBuilder result = new StringBuilder();
+        while(i<word1.length() && j<word2.length()){
+                   result.append(word1.charAt(i));
+        result.append(word2.charAt(j));
+        i++;
+        j++;
+        }
+
+    result.append(word1.substring(i));
+        result.append(word2.substring(j));
+        return result.toString();
+        
+    }
+}
 
 <!-- end_slide -->
 
